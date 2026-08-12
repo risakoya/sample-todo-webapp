@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDo編集</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>ToDo編集</h1>
+    <p><a href="/todos">一覧へ戻る</a></p>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="/todos/<%= todo.id %>/edit" method="post" class="todo-form">
+      <label>タイトル
+        <input type="text" name="title" value="<%= todo.title %>" required />
+      </label>
+
+      <label>内容
+        <textarea name="content" rows="4"><%= todo.content %></textarea>
+      </label>
+
+      <label>期限
+        <input type="date" name="due_date" value="<%= todo.due_date %>" />
+      </label>
+
+      <label>優先度
+        <select name="priority">
+          <option value="low" <%= todo.priority === 'low' ? 'selected' : '' %>>低</option>
+          <option value="medium" <%= todo.priority === 'medium' ? 'selected' : '' %>>中</option>
+          <option value="high" <%= todo.priority === 'high' ? 'selected' : '' %>>高</option>
+        </select>
+      </label>
+
+      <button type="submit">更新</button>
+    </form>
+  </main>
+</body>
+</html>
