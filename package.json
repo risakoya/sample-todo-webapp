@@ -1,0 +1,21 @@
+{
+  "name": "sample-todo-webapp",
+  "version": "1.0.0",
+  "description": "Simple ToDo web app with Express, EJS, SQLite",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://localhost:26831/risakoya/sample-todo-webapp"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "sqlite3": "^6.0.1"
+  }
+}
