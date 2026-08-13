@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDo一覧</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>ToDo一覧</h1>
+    <p><a href="/todos/new">新規ToDoを作成</a></p>
+    <form class="filter" method="get" action="/todos">
+      <label for="priority">優先度で絞り込む</label>
+      <select id="priority" name="priority" onchange="this.form.submit()">
+        <option value="">すべて</option>
+        <option value="high" <%= selectedPriority === 'high' ? 'selected' : '' %>>高</option>
+        <option value="medium" <%= selectedPriority === 'medium' ? 'selected' : '' %>>中</option>
+        <option value="low" <%= selectedPriority === 'low' ? 'selected' : '' %>>低</option>
+      </select>
+    </form>
+
+    <% if (todos.length === 0) { %>
+      <p>該当するToDoはありません。</p>
+    <% } else { %>
+      <ul class="todo-list">
+        <% todos.forEach((todo) => { %>
+          <li class="todo-item">
+            <h2><%= todo.title %></h2>
+            <p><strong>内容:</strong> <%= todo.content || '-' %></p>
+            <p><strong>期限:</strong> <%= todo.due_date || '-' %></p>
+            <p><strong>優先度:</strong> <%= todo.priority %></p>
+            <div class="actions">
+              <a href="/todos/<%= todo.id %>/edit">編集</a>
+              <form action="/todos/<%= todo.id %>/delete" method="post"><button type="submit">削除</button></form>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>
